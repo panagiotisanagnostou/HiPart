@@ -115,7 +115,7 @@ def main(inputData):
     app_layout(app=app, tmpFileNames=tmpFileNames)
     port = _next_free_port(8050)
     webbrowser.open("http://localhost:" + str(port), new=2)
-    app.run_server(debug=False, port=port)
+    app.run(debug=False, port=port)
 
     # Recall the object to return before temp file deletion
     with open(tmpFileNames["new_input_object"], "rb") as obj_file:
