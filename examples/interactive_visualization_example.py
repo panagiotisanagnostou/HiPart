@@ -22,5 +22,8 @@ depddp = DePDDP(
     percentile=0.1,
 ).fit(X)
 
-# interactive visualization execution
-int_viz.main(depddp)
+# interactive visualization execution; pressing "X" on the page closes the
+# server and returns the object with the changes made in the visualization
+depddp_new = int_viz.main(depddp)
+print("Samples with a different cluster label after the interactive "
+      "visualization: {}".format((depddp.labels_ != depddp_new.labels_).sum()))
