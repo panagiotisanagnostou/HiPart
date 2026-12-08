@@ -29,7 +29,7 @@ setuptools.setup(
         "kdepy",
         "matplotlib",
         "plotly",
-        "dash>=2.0",
+        "dash>=2.4",
     ],
     project_urls={
         "Documentation": "https://hipart.readthedocs.io/en/latest/",
