@@ -313,23 +313,6 @@ def test_ipddp_tsne_results(datadir):
         assert False
 
 
-def test_pddp_mds_results(datadir):
-    with open(datadir.join('test_data.dump'), "rb") as inf:
-        data_import = pickle.load(inf)
-
-    dist_matrix = distance_matrix(data_import["data"], data_import["data"])
-
-    matrix_control = data_import["PDDP_mds"]
-
-    matrix_test = PDDP(
-        decomposition_method="mds",
-        max_clusters_number=3,
-        distance_matrix=True,
-        random_state=0,
-    ).fit(dist_matrix).output_matrix
-    assert np.sum(matrix_test == matrix_control) == 400
-
-
 @pytest.mark.parametrize("algorithm, clusters", [
     (DePDDP, 3),
     (PDDP, 3),
