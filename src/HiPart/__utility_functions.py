@@ -31,6 +31,7 @@ import numpy as np
 import statsmodels.api as sm
 import warnings
 
+from inspect import signature
 from KDEpy import FFTKDE
 from scipy import stats as st
 from scipy.optimize import Bounds, minimize, NonlinearConstraint, SR1
@@ -110,9 +111,15 @@ def execute_decomposition_method(
         )
         # method.transform = method.fit_transform
     elif decomposition_method == "mds":
+        # scikit-learn 1.8 renamed "dissimilarity" to "metric" and 1.10
+        # removed the old name
+        if "metric_mds" in signature(MDS).parameters:
+            precomputed = {"metric": "precomputed"}
+        else:
+            precomputed = {"dissimilarity": "precomputed"}
         method = MDS(
             n_components=n_of_dimentions,
-            dissimilarity="precomputed",
+            **precomputed,
             **decomposition_args
         )
         # method.transform = method.fit_transform
