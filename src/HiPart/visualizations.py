@@ -466,7 +466,7 @@ def mdh_visualization(mdh_obj, color_map="viridis"):
         # plot kde
         P = phi
         R = np.matrix([[np.cos(P), -np.sin(P)], [np.sin(P), np.cos(P)]])
-        Y = np.matmul(R, np.row_stack((x_grid, out)))
+        Y = np.matmul(R, np.vstack((x_grid, out)))
         ax.plot(Y.A[0], Y.A[1], c="DarkBlue", lw=1, label="kde", zorder=4)
 
         ax.scatter(pcaproj[:, 0], pcaproj[:, 1], c=pr_col, s=5, marker=".", zorder=1)

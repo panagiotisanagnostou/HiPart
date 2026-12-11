@@ -3,7 +3,7 @@ import setuptools
 with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 setuptools.setup(
     name="HiPart",
@@ -29,7 +29,7 @@ setuptools.setup(
         "kdepy",
         "matplotlib",
         "plotly",
-        "dash>=2.0",
+        "dash>=2.4",
     ],
     project_urls={
         "Documentation": "https://hipart.readthedocs.io/en/latest/",
@@ -46,8 +46,6 @@ setuptools.setup(
         "Operating System :: OS Independent",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",

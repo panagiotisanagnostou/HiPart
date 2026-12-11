@@ -35,6 +35,7 @@ from HiPart.clustering import KMPDDP
 from HiPart.clustering import PDDP
 from tempfile import NamedTemporaryFile
 
+import _thread
 import dash
 import HiPart
 import json
@@ -46,9 +47,9 @@ import pickle
 import plotly.subplots as subplots
 import plotly.express as px
 import plotly.graph_objects as go
-import signal
 import socket
 import statsmodels.api as sm
+import threading
 import webbrowser
 
 external_stylesheets = [os.path.dirname(HiPart.__file__) + "/assets/int_viz.css"]
@@ -115,7 +116,7 @@ def main(inputData):
     app_layout(app=app, tmpFileNames=tmpFileNames)
     port = _next_free_port(8050)
     webbrowser.open("http://localhost:" + str(port), new=2)
-    app.run_server(debug=False, port=port)
+    app.run(debug=False, port=port)
 
     # Recall the object to return before temp file deletion
     with open(tmpFileNames["new_input_object"], "rb") as obj_file:
@@ -221,6 +222,25 @@ def display_menu(pathname, data):
             pickle.dump(obj, obj_file)
 
     return div
+
+
+# Close the browser tab once the server has answered the shutdown request.
+# Browsers may block window.close() for tabs not opened by a script; in that
+# case the "Close the Window!!!" message stays on screen.
+app.clientside_callback(
+    """
+    function(children, pathname) {
+        if (pathname === "/shutdown") {
+            window.close();
+        }
+        return window.dash_clientside.no_update;
+    }
+    """,
+    Output("shutdown", "title"),
+    Input("figure_panel", "children"),
+    State("url", "pathname"),
+    prevent_initial_call=True,
+)
 
 
 @app.callback(
@@ -879,7 +899,11 @@ def _shutdown():
     # if func is None:
     #     raise RuntimeError("Not running with the Werkzeug Server")
     # func()
-    os.kill(os.getpid(), signal.SIGINT)
+    # Stop the server after a short delay, so the "Close the Window!!!"
+    # response reaches the browser before the server closes.
+    timer = threading.Timer(1.0, _thread.interrupt_main)
+    timer.daemon = True
+    timer.start()
 
 
 def _Cluster_Scatter_Plot(object_path):
